@@ -45,8 +45,9 @@ case-aquario-dados/
 │   └── ocorrencias_veterinarias.json  # 208 registros clínicos de estresse, letargia e intervenções
 │
 ├── documentos/
-│   ├── Case_Aquario_Sao_Paulo.pdf     # Documento oficial do case em PDF com rubrica e instruções
-│   └── CASE_BRIEFING.md               # Enunciado completo em Markdown para consulta direta
+│   ├── Case_Aquario_Sao_Paulo.pdf         # Documento oficial do case em PDF com rubrica e instruções
+│   ├── Template_Relatorio_Executivo.docx  # Template profissional do relatório para os alunos preencherem
+│   └── CASE_BRIEFING.md                   # Enunciado completo em Markdown para consulta direta
 │
 ├── scripts/
 │   ├── gerar_dados.py                 # Script gerador dos dados com as correlações calibradas
