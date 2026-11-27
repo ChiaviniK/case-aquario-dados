@@ -32,6 +32,12 @@ O case simula o ambiente de monitoramento biológico, físico-químico e operaci
 
 ```text
 case-aquario-dados/
+├── index.html                         # Landing Page Institucional pública do Aquário (Carrossel, Recintos, Ingressos)
+├── login.html                         # Portal de Acesso Corporativo do AquaSys 2.0
+├── intranet.html                      # Aplicação Principal da Intranet (Telemetria ao vivo, Ocorrências, Data Lake)
+├── intranet.js                        # Lógica interativa do sistema interno e cópia de snippets
+├── style.css                          # Estilização completa e responsiva com tema marinho profundo
+│
 ├── dados/
 │   ├── qualidade_agua.csv             # 1.440 medições físico-químicas de 4 recintos (Temp, O2, pH, Amônia, Turbidez)
 │   ├── visitacao_diaria.csv           # 180 dias de histórico (Público, Ruído em dB, Bilheteria, Ração)
@@ -48,6 +54,16 @@ case-aquario-dados/
 │
 └── README.md                          # Este documento
 ```
+
+---
+
+## 🌐 Plataforma Web Interativa (Simulação Realista)
+
+Assim como no projeto GenPaper, este repositório traz uma aplicação web integrada para criar uma experiência imersiva para os alunos em sala de aula:
+
+* **Landing Page Pública (`index.html`):** Apresenta o Aquário Municipal de São Paulo, fotos dos 4 habitats (Tubarões, Recife de Corais, Pinguinário e Floresta Amazônica), horários de visitação e botão para a Intranet.
+* **Portal de Acesso (`login.html`):** Tela de autenticação com credenciais didáticas para diferentes departamentos (Auditoria de Dados, Biologia Marinha, Veterinária e Manutenção).
+* **Intranet AquaSys 2.0 (`intranet.html`):** Dashboard corporativo com telemetria dos tanques piscando alertas de hipóxia nos recintos críticos, boletim de ocorrências clínicas, dados de ruído acústico em decibéis, mensagens vazadas da diretoria e área de Data Lake com botão de cópia de código para o Colab.
 
 ---
 

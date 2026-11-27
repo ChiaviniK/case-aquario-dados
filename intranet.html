@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSys 2.0 | Intranet & Telemetria do Aquário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="intranet-layout">
+
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span style="font-size: 1.8rem;">🐠</span>
+                <div class="title">AquaSys <span>2.0</span></div>
+            </div>
+
+            <div class="user-badge">
+                <div class="user-avatar" id="avatarIcon">👤</div>
+                <div class="user-text">
+                    <div class="name" id="userNameLabel">Auditor de Dados</div>
+                    <div class="role" id="userRoleLabel">Divisão de Pesquisa</div>
+                </div>
+            </div>
+
+            <ul class="menu-list">
+                <li class="menu-item active" onclick="trocarSecao('telemetria', this)">
+                    <span>📊</span> <span class="txt">Telemetria ao Vivo</span>
+                </li>
+                <li class="menu-item" onclick="trocarSecao('ocorrencias', this)">
+                    <span>🩺</span> <span class="txt">Boletim Veterinário</span>
+                </li>
+                <li class="menu-item" onclick="trocarSecao('visitacao', this)">
+                    <span>👥</span> <span class="txt">Fluxo & Acústica</span>
+                </li>
+                <li class="menu-item" onclick="trocarSecao('datalake', this)">
+                    <span>🗄️</span> <span class="txt">Data Lake (Colab)</span>
+                </li>
+                <li class="menu-item" onclick="trocarSecao('mensagens', this)">
+                    <span>📩</span> <span class="txt">Mensagens Internas</span>
+                </li>
+                <li class="menu-item logout" onclick="fazerLogout()">
+                    <span>🚪</span> <span class="txt">Encerrar Sessão</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL DE CONTEÚDO -->
+        <main class="intranet-main">
+
+            <div class="top-bar">
+                <div>
+                    <h1 id="secaoTitulo">Telemetria dos Recintos em Tempo Real</h1>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;" id="secaoSubtitulo">
+                        Monitoramento contínuo dos parâmetros físico-químicos dos 4 grandes habitats aquáticos.
+                    </p>
+                </div>
+                <div class="time-chip" id="relogioChip">
+                    🟢 Telemetria Conectada • Turno Tarde
+                </div>
+            </div>
+
+            <!-- 1. SEÇÃO TELEMETRIA -->
+            <div id="view-telemetria">
+                <div class="telemetria-grid">
+                    
+                    <!-- Tanque 1: TUBARÃO (EM ALERTA CRÍTICO) -->
+                    <div class="tank-live-card alert-active">
+                        <div class="card-head">
+                            <div>
+                                <h3 style="font-size: 1.15rem;">TQ-01 • Tubarões & Oceano</h3>
+                                <small style="color: var(--text-muted);">Volume: 2.000.000 Litros • Marinho</small>
+                            </div>
+                            <span class="status-indicator danger">⚠️ HIPÓXIA / ALERTA</span>
+                        </div>
+                        <p style="font-size: 0.82rem; color: #ff8fa3; margin-bottom: 0.5rem;">
+                            Oxigênio dissolvido em declínio acentuado devido à sobrecarga térmica do chiller.
+                        </p>
+                        <div class="gauge-row">
+                            <div class="gauge-box">
+                                <div class="label">Temperatura da Água</div>
+                                <div class="val warning">26.8°C <span style="font-size: 0.75rem;">(Max: 25.5°C)</span></div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Oxigênio Dissolvido</div>
+                                <div class="val warning">4.8 mg/L <span style="font-size: 0.75rem;">(Mín: 6.0)</span></div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Potencial Hidrogeniônico</div>
+                                <div class="val">8.05 pH</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Amônia Livre (NH3)</div>
+                                <div class="val warning">0.058 mg/L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tanque 2: RECIFE (EM ALERTA MODERADO) -->
+                    <div class="tank-live-card alert-active">
+                        <div class="card-head">
+                            <div>
+                                <h3 style="font-size: 1.15rem;">TQ-02 • Recife de Corais</h3>
+                                <small style="color: var(--text-muted);">Volume: 450.000 Litros • Tropical</small>
+                            </div>
+                            <span class="status-indicator danger">⚠️ ESTRESSE TÉRMICO</span>
+                        </div>
+                        <p style="font-size: 0.82rem; color: #ff8fa3; margin-bottom: 0.5rem;">
+                            Corais Staghorn com risco de branqueamento parcial por temperatura elevada.
+                        </p>
+                        <div class="gauge-row">
+                            <div class="gauge-box">
+                                <div class="label">Temperatura da Água</div>
+                                <div class="val warning">27.3°C <span style="font-size: 0.75rem;">(Max: 26.5°C)</span></div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Oxigênio Dissolvido</div>
+                                <div class="val warning">5.4 mg/L <span style="font-size: 0.75rem;">(Mín: 6.5)</span></div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Potencial Hidrogeniônico</div>
+                                <div class="val">8.12 pH</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Amônia Livre (NH3)</div>
+                                <div class="val warning">0.038 mg/L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tanque 3: PINGUINS (NORMAL) -->
+                    <div class="tank-live-card">
+                        <div class="card-head">
+                            <div>
+                                <h3 style="font-size: 1.15rem;">TQ-03 • Pinguinário</h3>
+                                <small style="color: var(--text-muted);">Volume: 300.000 Litros • Subpolar</small>
+                            </div>
+                            <span class="status-indicator ok">✅ OPERAÇÃO ESTÁVEL</span>
+                        </div>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                            Compressor subpolar isolado garantindo estabilidade e alta oxigenação.
+                        </p>
+                        <div class="gauge-row">
+                            <div class="gauge-box">
+                                <div class="label">Temperatura da Água</div>
+                                <div class="val">16.2°C</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Oxigênio Dissolvido</div>
+                                <div class="val">8.1 mg/L</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Potencial Hidrogeniônico</div>
+                                <div class="val">8.02 pH</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Amônia Livre (NH3)</div>
+                                <div class="val">0.022 mg/L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tanque 4: AMAZÔNIA (NORMAL) -->
+                    <div class="tank-live-card">
+                        <div class="card-head">
+                            <div>
+                                <h3 style="font-size: 1.15rem;">TQ-04 • Bacia Amazônica</h3>
+                                <small style="color: var(--text-muted);">Volume: 850.000 Litros • Água Doce</small>
+                            </div>
+                            <span class="status-indicator ok">✅ OPERAÇÃO ESTÁVEL</span>
+                        </div>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                            Biótopo de águas escuras amazônicas com tolerância térmica biológica natural.
+                        </p>
+                        <div class="gauge-row">
+                            <div class="gauge-box">
+                                <div class="label">Temperatura da Água</div>
+                                <div class="val">27.1°C</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Oxigênio Dissolvido</div>
+                                <div class="val">6.8 mg/L</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Potencial Hidrogeniônico</div>
+                                <div class="val">6.65 pH</div>
+                            </div>
+                            <div class="gauge-box">
+                                <div class="label">Amônia Livre (NH3)</div>
+                                <div class="val">0.029 mg/L</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="table-panel">
+                    <h3>
+                        <span>📋 Últimas Amostragens de Qualidade da Água</span>
+                        <small style="color: var(--cyan); font-weight: normal;">Base: qualidade_agua.csv (Amostra de 5 turnos)</small>
+                    </h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Registro ID</th>
+                                <th>Data</th>
+                                <th>Turno</th>
+                                <th>Recinto</th>
+                                <th>Temp (°C)</th>
+                                <th>Oxigênio (mg/L)</th>
+                                <th>pH</th>
+                                <th>Amônia</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaTelemetria">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. SEÇÃO OCORRÊNCIAS VETERINÁRIAS -->
+            <div id="view-ocorrencias" style="display: none;">
+                <div class="table-panel">
+                    <h3>
+                        <span>🩺 Prontuário Clínico & Ocorrências Veterinárias</span>
+                        <small style="color: var(--cyan); font-weight: normal;">Base: ocorrencias_veterinarias.json</small>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
+                        Registros de letargia, recusa alimentar e estresse acústico correlacionados aos turnos de pico.
+                    </p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID Ocorrência</th>
+                                <th>Data</th>
+                                <th>Recinto</th>
+                                <th>Espécie Afetada</th>
+                                <th>Sintoma Observado</th>
+                                <th>Índice Estresse (1-10)</th>
+                                <th>Gravidade</th>
+                                <th>Conduta Veterinária</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaOcorrencias">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. SEÇÃO VISITAÇÃO & RUÍDO -->
+            <div id="view-visitacao" style="display: none;">
+                <div class="table-panel">
+                    <h3>
+                        <span>👥 Histórico de Visitação e Monitoramento Acústico (dB)</span>
+                        <small style="color: var(--cyan); font-weight: normal;">Base: visitacao_diaria.csv</small>
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
+                        Exibe o aumento drástico de decibéis (poluição sonora nos vidros) nos finais de semana de lotação máxima.
+                    </p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Dia da Semana</th>
+                                <th>Tipo de Dia</th>
+                                <th>Total Visitantes</th>
+                                <th>Ruído Médio (dB)</th>
+                                <th>Ração Consumida (kg)</th>
+                                <th>Receita Total (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaVisitacao">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. SEÇÃO DATA LAKE (COLAB & DOWNLOAD) -->
+            <div id="view-datalake" style="display: none;">
+                <div class="table-panel" style="background: linear-gradient(135deg, rgba(0, 119, 182, 0.15), rgba(0, 180, 216, 0.05)); border-color: var(--cyan);">
+                    <h3 style="color: var(--foam);">🚀 Acesso Direto para Alunos & Pesquisadores no Google Colab</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        Para realizar sua análise estatística (`.describe()`, `.cov()`, `.corr()`), você não precisa baixar os arquivos. Basta copiar o bloco de código abaixo e colar no seu notebook em branco no Google Colab:
+                    </p>
+                    <div style="background: rgba(6, 16, 30, 0.8); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border); font-family: monospace; font-size: 0.85rem; color: #a8dadc; margin-bottom: 1.25rem;">
+                        import pandas as pd<br><br>
+                        df_qualidade = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/qualidade_agua.csv')<br>
+                        df_visitacao = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/visitacao_diaria.csv')<br>
+                        df_tanques = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/tanques_recintos.json')<br>
+                        df_ocorrencias = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/ocorrencias_veterinarias.json')
+                    </div>
+                    <button class="btn-primary" onclick="copiarSnippetColab()" id="btnCopiarColab">📋 Copiar Código para o Google Colab</button>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Baixar Arquivos Brutos (Download Direto)</h3>
+                <div class="datalake-cards">
+                    
+                    <div class="datalake-item">
+                        <span class="ext-badge csv">CSV</span>
+                        <h4>qualidade_agua.csv</h4>
+                        <p>1.440 medições físico-químicas de temperatura, oxigênio, amônia, pH e turbidez dos 4 tanques.</p>
+                        <div class="datalake-btns">
+                            <a href="dados/qualidade_agua.csv" download class="btn-dl">⬇️ Baixar CSV</a>
+                        </div>
+                    </div>
+
+                    <div class="datalake-item">
+                        <span class="ext-badge csv">CSV</span>
+                        <h4>visitacao_diaria.csv</h4>
+                        <p>180 dias de registros diários de público, ruído sonoro em decibéis, ração e bilheteria.</p>
+                        <div class="datalake-btns">
+                            <a href="dados/visitacao_diaria.csv" download class="btn-dl">⬇️ Baixar CSV</a>
+                        </div>
+                    </div>
+
+                    <div class="datalake-item">
+                        <span class="ext-badge json">JSON</span>
+                        <h4>tanques_recintos.json</h4>
+                        <p>Metadados cadastrais dos recintos, volumes, faixas ideais de temperatura e limites biológicos seguros.</p>
+                        <div class="datalake-btns">
+                            <a href="dados/tanques_recintos.json" download class="btn-dl">⬇️ Baixar JSON</a>
+                        </div>
+                    </div>
+
+                    <div class="datalake-item">
+                        <span class="ext-badge json">JSON</span>
+                        <h4>ocorrencias_veterinarias.json</h4>
+                        <p>208 registros clínicos de estresse, letargia, recusa alimentar e condutas veterinárias adotadas.</p>
+                        <div class="datalake-btns">
+                            <a href="dados/ocorrencias_veterinarias.json" download class="btn-dl">⬇️ Baixar JSON</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 5. SEÇÃO MENSAGENS INTERNAS (LORE / INVESTIGAÇÃO) -->
+            <div id="view-mensagens" style="display: none;">
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <div class="table-panel" style="border-left: 4px solid var(--danger);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--danger);">🚨 URGENTE: Letargia e Recusa Alimentar no Tanque dos Tubarões</strong>
+                            <small style="color: var(--text-muted);">De: Dra. Camila Rocha (Vet. Chefe) • Para: Manutenção & Diretoria</small>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--foam);">
+                            "Prezados, no último sábado o Tubarão-Mangona permaneceu mais de 4 horas ofegante na superfície. Nossos testes manuais indicaram que a água estava a 26.8°C com oxigênio em míseros 4.8 mg/L! O chiller principal desarmou novamente durante a onda de calor? Se esse oxigênio não for restabelecido para mais de 6.0 mg/L, teremos perdas irreparáveis."
+                        </p>
+                    </div>
+
+                    <div class="table-panel" style="border-left: 4px solid var(--warning);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--warning);">⚙️ RESPOSTA: Limites Térmicos dos Compressores de Refrigeração</strong>
+                            <small style="color: var(--text-muted);">De: Eng. Roberto Dias (Chefe de Manutenção) • Para: Dra. Camila Rocha</small>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--foam);">
+                            "Camila, o sistema de filtragem de ozônio está limpo e sem entupimentos. O problema é físico: com temperatura externa em São Paulo batendo 33°C e o pavilhão lotado com mais de 5.000 pessoas no sábado à tarde, a carga térmica no vidro do aquário é astronômica. Os chillers antigos não conseguem refrigerar 2 milhões de litros nessa taxa. Precisamos que a auditoria analise a correlação dos dados!"
+                        </p>
+                    </div>
+
+                    <div class="table-panel" style="border-left: 4px solid var(--cyan);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--cyan);">📢 DIRETORIA: Relatório da Auditoria de Dados Convocado</strong>
+                            <small style="color: var(--text-muted);">De: Marcos Viana (Diretor Geral) • Para: Todos os Departamentos</small>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--foam);">
+                            "Determinamos que a equipe de Auditoria de Dados processe todos os históricos de sensores e fluxo de público no Google Colab. Precisamos dos coeficientes de correlação de Pearson e dos gráficos de calor e dispersão para decidir se vamos instalar novos chillers ou limitar o fluxo de visitantes por hora. O relatório técnico deve ser entregue com urgência."
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPT DA INTRANET -->
+    <script src="intranet.js"></script>
+
+</body>
+</html>

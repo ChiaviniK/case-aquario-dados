@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSys 2.0 | Login Corporativo do Aquário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <div class="login-icon">🐠</div>
+        <h2>AquaSys <span>2.0</span></h2>
+        <p>Sistema Integrado de Biomonitoramento e Gestão</p>
+
+        <form id="formLogin" onsubmit="realizarLogin(event)">
+            <div class="input-group">
+                <label for="username">Usuário Corporativo / E-mail</label>
+                <input type="text" id="username" placeholder="ex: bio.marinha ou audit.dados" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha de Acesso</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login-submit">Entrar no Sistema</button>
+        </form>
+
+        <div style="margin-top: 1.5rem;">
+            <a href="index.html" style="font-size: 0.85rem; color: var(--text-muted); text-decoration: none;">
+                ← Voltar para a Página Institucional
+            </a>
+        </div>
+
+        <!-- Pistas e Credenciais de Acesso para os Alunos / Pentest Didático -->
+        <details class="login-hints" style="margin-top: 2rem;">
+            <summary>🔑 Credenciais de Acesso (Ambiente de Simulação)</summary>
+            <p style="margin-top: 0.5rem; color: var(--foam);">Use qualquer uma das credenciais abaixo de acordo com o seu perfil de investigação:</p>
+            <table>
+                <thead>
+                    <tr style="color: var(--cyan); text-align: left;">
+                        <th>Departamento</th>
+                        <th>Usuário</th>
+                        <th>Senha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Auditoria de Dados</td>
+                        <td><code>audit.dados</code></td>
+                        <td><code>pandas2026</code></td>
+                    </tr>
+                    <tr>
+                        <td>Biologia Marinha</td>
+                        <td><code>bio.marinha</code></td>
+                        <td><code>corais123</code></td>
+                    </tr>
+                    <tr>
+                        <td>Medicina Veterinária</td>
+                        <td><code>vet.clinica</code></td>
+                        <td><code>tubarao404</code></td>
+                    </tr>
+                    <tr>
+                        <td>Manutenção & Filtros</td>
+                        <td><code>manut.chillers</code></td>
+                        <td><code>bomba99</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+    </div>
+
+    <script>
+        function realizarLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            const contas = {
+                'audit.dados': { role: 'Auditor de Dados Sênior', dept: 'Auditoria & Analytics' },
+                'bio.marinha': { role: 'Biólogo Chefe', dept: 'Biologia Marinha' },
+                'vet.clinica': { role: 'Médico Veterinário Chefe', dept: 'Saúde Animal' },
+                'manut.chillers': { role: 'Engenheiro de Operações', dept: 'Manutenção de Bombas' }
+            };
+
+            // Login universal didático
+            if (contas[user]) {
+                localStorage.setItem('aquasys_user', user);
+                localStorage.setItem('aquasys_role', contas[user].role);
+                localStorage.setItem('aquasys_dept', contas[user].dept);
+                window.location.href = 'intranet.html';
+            } else {
+                // Permite entrar com qualquer usuário para não travar o aluno
+                localStorage.setItem('aquasys_user', user || 'pesquisador.aluno');
+                localStorage.setItem('aquasys_role', 'Pesquisador de Dados');
+                localStorage.setItem('aquasys_dept', 'Divisão Acadêmica');
+                window.location.href = 'intranet.html';
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquário Municipal de São Paulo | Portal Institucional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGAÇÃO -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🐠</span>
+                <div>Aquário<span>SP</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#recintos">Recintos</a></li>
+                <li><a href="#conservacao">Conservação & Pesquisa</a></li>
+                <li><a href="#visitas">Ingressos</a></li>
+            </ul>
+            <a href="login.html" class="btn-nav-login">
+                <span>🔒</span> AquaSys 2.0 (Intranet)
+            </a>
+        </nav>
+    </header>
+
+    <!-- CARROSSEL / HERO SLIDER -->
+    <section id="hero" class="carousel-container">
+        
+        <!-- Slide 1: Oceano & Tubarões -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80');">
+            <div class="hero-content">
+                <span class="hero-badge">🌊 2 Milhões de Litros de Água Marinha</span>
+                <h1>Oceano Profundo & Tubarões</h1>
+                <p>Mergulhe no maior tanque oceânico da América Latina. Habitat preservado do Tubarão-Mangona, Raias-Chita e Meros gigantes.</p>
+                <div class="hero-btns">
+                    <a href="#recintos" class="btn-primary">Explorar Recintos</a>
+                    <a href="login.html" class="btn-secondary">Acesso Corporativo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Recife de Corais Vivos -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1920&q=80');">
+            <div class="hero-content">
+                <span class="hero-badge">🪸 Mais de 40 Espécies de Corais Vivos</span>
+                <h1>Recife Tropical & Biodiversidade</h1>
+                <p>Ecossistemas de corais sensíveis cultivados com controle biológico avançado, telemetria contínua e aeração de precisão.</p>
+                <div class="hero-btns">
+                    <a href="#conservacao" class="btn-primary">Projetos de Pesquisa</a>
+                    <a href="#visitas" class="btn-secondary">Horários de Visitação</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Pinguinário & Costão Polar -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=1920&q=80');">
+            <div class="hero-content">
+                <span class="hero-badge">❄️ Temperatura Controlada a 16°C</span>
+                <h1>Costão dos Pinguins-de-Magalhães</h1>
+                <p>Resgate, reabilitação e bem-estar de aves marinhas costeiras em ambiente termicamente isolado e monitorado 24 horas.</p>
+                <div class="hero-btns">
+                    <a href="#recintos" class="btn-primary">Conhecer o Pinguinário</a>
+                    <a href="login.html" class="btn-secondary">Sistema Interno</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Floresta Amazônica Inundada -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1520637736862-4d197d159a68?w=1920&q=80');">
+            <div class="hero-content">
+                <span class="hero-badge">🌿 Fauna e Flora Dulcícola Brasileira</span>
+                <h1>Igarapés & Gigantes da Amazônia</h1>
+                <p>Um tributo à bacia amazônica com pirarucus, tambaquis e peixes-boi em águas ricas em nutrientes e biomas protegidos.</p>
+                <div class="hero-btns">
+                    <a href="#recintos" class="btn-primary">Ver Espécies</a>
+                    <a href="#conservacao" class="btn-secondary">Educação Ambiental</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-btn prev" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="carousel-btn next" onclick="mudarSlide(1)">&#10095;</button>
+
+        <!-- Indicadores -->
+        <div class="indicators">
+            <span class="dot active" onclick="irParaSlide(0)"></span>
+            <span class="dot" onclick="irParaSlide(1)"></span>
+            <span class="dot" onclick="irParaSlide(2)"></span>
+            <span class="dot" onclick="irParaSlide(3)"></span>
+        </div>
+
+    </section>
+
+    <!-- FAIXA DE ESTATÍSTICAS INSTITUCIONAIS -->
+    <div class="stats-banner">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h2>3.6M L</h2>
+                <p>Volume Total de Água Monitorada</p>
+            </div>
+            <div class="stat-box">
+                <h2>500+</h2>
+                <p>Espécies Marinhas e Fluviais</p>
+            </div>
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>Telemetria e Controle Físico-Químico</p>
+            </div>
+            <div class="stat-box">
+                <h2>100%</h2>
+                <p>Compromisso com o Bem-Estar Animal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DOS RECINTOS (OS 4 TANQUES DO CASE) -->
+    <section id="recintos">
+        <div class="section-header">
+            <span class="section-tag">Nossos Habitats</span>
+            <h2 class="section-title">Grandes Recintos & Telemetria</h2>
+            <p class="section-desc">Cada recinto possui parâmetros de temperatura, oxigênio dissolvido, pH e salinidade calibrados milimetricamente para a sobrevivência das espécies.</p>
+        </div>
+
+        <div class="grid-cards">
+            
+            <!-- Recinto 1 -->
+            <div class="card-tanque">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1560275619-4ccb1e3eb10c?w=800&q=80" alt="Tubarões" class="card-img">
+                    <span class="card-badge">TQ-01 • Marinho Tropical</span>
+                </div>
+                <div class="card-body">
+                    <h3>Oceano & Tubarões</h3>
+                    <p>O maior tanque do complexo com tubarões-mangona, tubarões-lixa e raias. Exige oxigenação acima de 6.0 mg/L.</p>
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <span>Volume:</span>
+                            <strong>2.000.000 Litros</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Temp. Ideal:</span>
+                            <strong>23.0°C - 25.5°C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recinto 2 -->
+            <div class="card-tanque">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=800&q=80" alt="Corais" class="card-img">
+                    <span class="card-badge">TQ-02 • Recife Vivo</span>
+                </div>
+                <div class="card-body">
+                    <h3>Recife Tropical</h3>
+                    <p>Colônias vivas de corais e peixes de recife. Extremamente sensível a picos de calor e elevação de amônia.</p>
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <span>Volume:</span>
+                            <strong>450.000 Litros</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Temp. Ideal:</span>
+                            <strong>24.5°C - 26.5°C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recinto 3 -->
+            <div class="card-tanque">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=800&q=80" alt="Pinguins" class="card-img">
+                    <span class="card-badge">TQ-03 • Subpolar</span>
+                </div>
+                <div class="card-body">
+                    <h3>Pinguinário Costeiro</h3>
+                    <p>Habitat refrigerado para pinguins-de-magalhães com sistema de desumidificação e controle acústico de ruído.</p>
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <span>Volume:</span>
+                            <strong>300.000 Litros</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Temp. Ideal:</span>
+                            <strong>14.0°C - 18.0°C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recinto 4 -->
+            <div class="card-tanque">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1520637736862-4d197d159a68?w=800&q=80" alt="Amazônia" class="card-img">
+                    <span class="card-badge">TQ-04 • Água Doce</span>
+                </div>
+                <div class="card-body">
+                    <h3>Floresta Amazônica</h3>
+                    <p>Simulação das cheias do Rio Negro e Solimões com pirarucus e tambaquis em água doce levemente ácida.</p>
+                    <div class="card-specs">
+                        <div class="spec-item">
+                            <span>Volume:</span>
+                            <strong>850.000 Litros</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Temp. Ideal:</span>
+                            <strong>26.0°C - 29.0°C</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO CONSERVAÇÃO E CIÊNCIA -->
+    <section id="conservacao" style="background: rgba(12, 28, 51, 0.4); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div class="section-header">
+            <span class="section-tag">Ciência de Dados & Biologia</span>
+            <h2 class="section-title">O Sistema AquaSys 2.0</h2>
+            <p class="section-desc">Todos os sensores dos recintos transmitem telemetria minuto a minuto para o nosso Data Lake interno, permitindo que a equipe de biologia previna estresse térmico e variações físico-químicas.</p>
+        </div>
+
+        <div style="display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1582967788606-a171c1080cb0?w=1000&q=80" alt="Túnel do Aquário" style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border-glow); box-shadow: var(--shadow-glow);">
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--foam);">Inovação a Serviço da Vida Marinha</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                    Nossa equipe combina conhecimento em oceanografia, medicina veterinária e análise de dados para monitorar os níveis de oxigênio dissolvido, variações de pH e acúmulo de amônia em tempo real.
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                    Alunos e pesquisadores parceiros têm acesso restrito aos dados operacionais através da nossa <strong>Intranet Corporativa</strong> para conduzir estudos de correlação, regressão e impacto da visitação pública.
+                </p>
+                <a href="login.html" class="btn-primary">Acessar Portal do Pesquisador (Intranet)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INGRESSOS E VISITAS -->
+    <section id="visitas">
+        <div class="section-header">
+            <span class="section-tag">Planeje sua Visita</span>
+            <h2 class="section-title">Horários & Bilheteria</h2>
+            <p class="section-desc">Venha se encantar com as maravilhas do oceano no coração de São Paulo.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card-tanque" style="padding: 2rem;">
+                <h3 style="margin-bottom: 0.5rem;">🕒 Horário de Funcionamento</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Segunda a Domingo, das 09h às 18h (Entrada permitida até 17h).</p>
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 1rem 0;">
+                <h3 style="margin-bottom: 0.5rem;">📍 Localização</h3>
+                <p style="color: var(--text-muted);">Av. Nazaré, Ipiranga — São Paulo, SP</p>
+            </div>
+            
+            <div class="card-tanque" style="padding: 2rem; background: linear-gradient(135deg, var(--bg-card), #03045e);">
+                <h3 style="color: var(--cyan); margin-bottom: 0.5rem;">🎟️ Ingressos Promocionais</h3>
+                <p style="color: var(--foam); margin-bottom: 1.5rem;">Compre online e garanta acesso prioritário sem filas na portaria.</p>
+                <div style="font-size: 2rem; font-weight: 800; color: white; margin-bottom: 1rem;">R$ 80,00 <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ inteiro</span></div>
+                <button class="btn-primary" style="width: 100%;">Comprar Ingresso Online</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <span class="logo-icon">🐠</span>
+                    <div>Aquário<span>SP</span></div>
+                </div>
+                <p>Fundação de Conservação Marinha e Educação Ambiental do Município de São Paulo. Pesquisa, preservação e respeito aos oceanos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#recintos">Nossos Recintos</a></li>
+                    <li><a href="#conservacao">Projetos de Pesquisa</a></li>
+                    <li><a href="#visitas">Ingressos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sistemas Internos</h4>
+                <ul>
+                    <li><a href="login.html">Portal do Colaborador</a></li>
+                    <li><a href="login.html">AquaSys 2.0 (Telemetria)</a></li>
+                    <li><a href="login.html">Data Lake de Pesquisa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>contato@aquariosp.gov.br<br>(11) 3245-8000<br>São Paulo, SP</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© 2026 Aquário Municipal de São Paulo. Todos os direitos reservados.</div>
+            <div>Desenvolvido para fins educacionais e acadêmicos.</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DO CARROSSEL -->
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let autoSlide;
+
+        function mostrarSlide(n) {
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+            
+            clearInterval(autoSlide);
+            autoSlide = setInterval(() => mudarSlide(1), 6000);
+        }
+
+        function mudarSlide(n) {
+            mostrarSlide(slideIndex += n);
+        }
+
+        function irParaSlide(n) {
+            mostrarSlide(slideIndex = n);
+        }
+
+        // Inicia o carrossel automático
+        autoSlide = setInterval(() => mudarSlide(1), 6000);
+    </script>
+
+</body>
+</html>
