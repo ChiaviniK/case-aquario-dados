@@ -32,7 +32,7 @@ function fazerLogout() {
 // 2. Navegação entre Seções
 function trocarSecao(secaoId, elementoMenu) {
     // Esconder todas as seções
-    const secoes = ['telemetria', 'ocorrencias', 'visitacao', 'datalake', 'mensagens'];
+    const secoes = ['case', 'telemetria', 'ocorrencias', 'visitacao', 'datalake', 'mensagens'];
     secoes.forEach(s => {
         const el = document.getElementById(`view-${s}`);
         if (el) el.style.display = 'none';
@@ -48,6 +48,10 @@ function trocarSecao(secaoId, elementoMenu) {
 
     // Atualizar títulos
     const titulos = {
+        'case': {
+            titulo: 'Enunciado Oficial do Desafio (Case Study)',
+            sub: 'Briefing investigativo, perguntas norteadoras, objetivos e download do PDF oficial.'
+        },
         'telemetria': {
             titulo: 'Telemetria dos Recintos em Tempo Real',
             sub: 'Monitoramento contínuo dos parâmetros físico-químicos dos 4 grandes habitats aquáticos.'

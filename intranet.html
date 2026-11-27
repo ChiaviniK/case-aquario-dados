@@ -29,6 +29,9 @@
             </div>
 
             <ul class="menu-list">
+                <li class="menu-item" onclick="trocarSecao('case', this)" style="border: 1px solid var(--cyan); background: rgba(0, 180, 216, 0.15); color: var(--cyan); font-weight: bold;">
+                    <span>🕵️‍♂️</span> <span class="txt">O Case (Desafio)</span>
+                </li>
                 <li class="menu-item active" onclick="trocarSecao('telemetria', this)">
                     <span>📊</span> <span class="txt">Telemetria ao Vivo</span>
                 </li>
@@ -62,6 +65,65 @@
                 </div>
                 <div class="time-chip" id="relogioChip">
                     🟢 Telemetria Conectada • Turno Tarde
+                </div>
+            </div>
+
+            <!-- 0. SEÇÃO O CASE (MISSÃO & PDF) -->
+            <div id="view-case" style="display: none;">
+                <div class="table-panel" style="background: linear-gradient(135deg, rgba(12, 28, 51, 0.9), rgba(3, 4, 94, 0.7)); border: 1px solid var(--cyan); box-shadow: var(--shadow-glow);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <span class="hero-badge" style="margin-bottom: 0.5rem;">📄 Enunciado Oficial da Atividade</span>
+                            <h2 style="font-size: 1.6rem; color: var(--text-main);">Diagnóstico de Qualidade da Água e Bem-Estar Animal</h2>
+                            <p style="color: var(--foam); font-size: 0.9rem;">Módulo: Python & Pandas Básico • Estatística Descritiva • Copiloto de IA</p>
+                        </div>
+                        <a href="documentos/Case_Aquario_Sao_Paulo.pdf" download class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                            <span>📥</span> Baixar Enunciado Oficial em PDF
+                        </a>
+                    </div>
+
+                    <div style="background: rgba(6, 16, 30, 0.7); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--cyan); margin-bottom: 0.75rem;">🏭 O Mistério Operacional (Lore)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1rem;">
+                            Durante os finais de semana e feriados de calor intenso em São Paulo, o <strong>Tanque dos Tubarões (TQ-01)</strong> e o <strong>Recife de Corais (TQ-02)</strong> registraram episódios críticos de estresse comportamental, letargia profunda e recusa alimentar nas espécies emblemáticas.
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+                            A <strong>Manutenção</strong> afirma que os filtros estão normais. Os <strong>Veterinários</strong> suspeitam de asfixia (hipóxia) por aquecimento. A <strong>Diretoria de Operações</strong> culpa o ruído dos 5.000 visitantes batendo nos vidros acrílicos. <strong>Sua missão é usar Python, Pandas e IA para provar a causa raiz através dos dados!</strong>
+                        </p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(6, 16, 30, 0.5); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+                            <h4 style="color: var(--warning); margin-bottom: 0.5rem;">🎯 O Que Fazer no Google Colab:</h4>
+                            <ul style="color: var(--text-muted); font-size: 0.85rem; padding-left: 1.2rem; line-height: 1.6;">
+                                <li>Carregar os CSVs e JSONs com <code>pd.read_csv()</code> e <code>pd.read_json()</code>.</li>
+                                <li>Gerar o resumo estatístico com <code>.describe()</code>.</li>
+                                <li>Calcular a <strong>Covariância</strong> (<code>.cov()</code>) e a <strong>Correlação</strong> (<code>.corr()</code>).</li>
+                                <li>Notar o contraste de escala: por que a covariância dá números gigantes e a correlação normaliza em [-1, +1].</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(6, 16, 30, 0.5); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+                            <h4 style="color: var(--accent); margin-bottom: 0.5rem;">🤖 Os 4 Gráficos com IA:</h4>
+                            <ul style="color: var(--text-muted); font-size: 0.85rem; padding-left: 1.2rem; line-height: 1.6;">
+                                <li><strong>1. Heatmap de Correlação:</strong> Matriz da água no tanque de tubarões.</li>
+                                <li><strong>2. Dispersão (Scatter Plot):</strong> Temperatura vs. Oxigênio ($O_2$).</li>
+                                <li><strong>3. Barras com Linha (2 eixos):</strong> Visitantes vs. Ruído (dB).</li>
+                                <li><strong>4. Boxplot:</strong> Distribuição de oxigênio por tanque.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(6, 16, 30, 0.5); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <h4 style="color: var(--foam); margin-bottom: 0.5rem;">📝 5 Perguntas Obrigatórias do Relatório:</h4>
+                        <ol style="color: var(--text-muted); font-size: 0.85rem; padding-left: 1.2rem; line-height: 1.6;">
+                            <li>Qual o coeficiente de correlação entre Temperatura e Oxigênio Dissolvido ($r \approx -0.93$)? Por que isso ocorre fisicamente?</li>
+                            <li>Existe correlação entre visitantes e ruído em decibéis? Como o ruído se relaciona com o estresse dos animais?</li>
+                            <li>Por que a covariância entre visitantes e receita atingiu ~199 milhões enquanto a correlação resultou em 0.99?</li>
+                            <li>Quais tanques ultrapassaram os limites seguros de sobrevivência das espécies?</li>
+                            <li>Quais são as suas 3 recomendações práticas para a diretoria do Aquário?</li>
+                        </ol>
+                    </div>
                 </div>
             </div>
 
