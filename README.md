@@ -2,7 +2,6 @@
 
 > **Ambiente didático de simulação analítica para ensino de Python, Pandas Básico, Estatística Descritiva e Inteligência Artificial Copilot.**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ChiaviniK/case-aquario-dados/blob/main/notebooks/Starter_Case_Aquario.ipynb)
 ![Status](https://img.shields.io/badge/Status-Ativo-success)
 ![Linguagem](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Pandas](https://img.shields.io/badge/Pandas-read__csv%20%7C%20read__json-orange)
@@ -43,13 +42,8 @@ case-aquario-dados/
 │   ├── Case_Aquario_Sao_Paulo.pdf     # Documento oficial do case em PDF com rubrica e instruções
 │   └── CASE_BRIEFING.md               # Enunciado completo em Markdown para consulta direta
 │
-├── notebooks/
-│   ├── Starter_Case_Aquario.ipynb     # Notebook esqueleto para os alunos executarem no Google Colab
-│   └── Solucao_Gabarito.ipynb         # Resolução completa com gráficos gerados e respostas do relatório
-│
 ├── scripts/
 │   ├── gerar_dados.py                 # Script gerador dos dados com as correlações calibradas
-│   ├── criar_notebooks.py             # Script gerador dos notebooks do Colab
 │   └── gerar_pdf_case.py              # Script ReportLab que compila o PDF oficial
 │
 └── README.md                          # Este documento
@@ -57,21 +51,21 @@ case-aquario-dados/
 
 ---
 
-## 🚀 Como Executar no Google Colab
+## 🚀 Como Executar a Atividade (Desenvolvimento pelos Alunos)
 
-1. Clique no botão abaixo para abrir diretamente o notebook no Google Colab:
-   
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ChiaviniK/case-aquario-dados/blob/main/notebooks/Starter_Case_Aquario.ipynb)
+Os alunos devem abrir um notebook em branco no **[Google Colab](https://colab.research.google.com/)** ou **Jupyter Notebook** e desenvolver a solução do zero.
 
-2. Todas as bases de dados são carregadas diretamente do GitHub oficial via links raw:
-   ```python
-   import pandas as pd
+Para carregar as 4 bases de dados diretamente no Pandas sem precisar baixar arquivos para o computador:
 
-   df_qualidade = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/qualidade_agua.csv')
-   df_visitacao = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/visitacao_diaria.csv')
-   df_tanques = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/tanques_recintos.json')
-   df_ocorrencias = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/ocorrencias_veterinarias.json')
-   ```
+```python
+import pandas as pd
+
+# Carregamento das bases diretamente do repositório GitHub
+df_qualidade = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/qualidade_agua.csv')
+df_visitacao = pd.read_csv('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/visitacao_diaria.csv')
+df_tanques = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/tanques_recintos.json')
+df_ocorrencias = pd.read_json('https://raw.githubusercontent.com/ChiaviniK/case-aquario-dados/main/dados/ocorrencias_veterinarias.json')
+```
 
 ---
 
